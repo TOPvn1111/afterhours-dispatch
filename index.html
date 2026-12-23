@@ -1,0 +1,9 @@
+<!doctype html>
+<html
+lang=en><head><meta
+charset=utf-8><title>AfterHours Dispatch</title><style>body{font-family:system-ui;background:#08131f;color:#eaf6ff;margin:0}main{max-width:900px;margin:auto;padding:32px}textarea{width:100%;min-height:110px;padding:12px;border-radius:10px}button{background:#e11d48;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:700}.card{background:#10233a;padding:18px;border-radius:14px;margin-top:16px}.tag{color:#38bdf8}</style></head><body><main><p
+class=tag>TWILIO VOICE AI HACKATHON</p><h1>AfterHours Dispatch</h1><p>A voice AI dispatcher that answers after-hours calls, triages urgency and routes the right on-call human. Try the triage logic that sits behind the Twilio voice flow:</p><textarea
+id=in>Our production server is down and customers cannot checkout, this is urgent</textarea><p><button
+onclick=run()>Triage call</button></p><div
+class=card
+id=out></div><p>Twilio integration plan: inbound Voice webhook -> speech intake -> this triage -> Dial on-call for emergencies, or log + SMS summary for next business day.</p></main><script>run=function(){t=document.getElementById('in').value.toLowerCase();urgent=/down|urgent|emergency|fire|flood|checkout|outage|security/.test(t);document.getElementById('out').innerHTML=urgent?'<h2>Priority: EMERGENCY</h2><p>Action: immediately Dial the on-call engineer via Twilio Voice, send SMS summary, and log the call.</p>':'<h2>Priority: NEXT BUSINESS DAY</h2><p>Action: reassure caller, log the request, send SMS confirmation, and queue for morning follow-up.</p>'};run()</script></body></html>
